@@ -8,6 +8,20 @@ resource "vercel_project" "this" {
   framework      = var.framework
   root_directory = var.root_directory
   git_repository = var.git_repository
+
+  # Report deployments to GitHub. They send the `deployment_status` events that
+  # post-deploy checks run on, and new Vercel projects can start with this off: the
+  # check then never runs, and nothing says so. Only for a project with a repo.
+  git_provider_options = var.git_repository == null ? null : {
+    create_deployments = true
+  }
+
+  lifecycle {
+    # Set at creation only. Existing projects have no value for this block in their
+    # state, so without this line each would be rewritten on its next apply, by a
+    # request that leaves the block's other options out.
+    ignore_changes = [git_provider_options]
+  }
 }
 
 resource "vercel_project_domain" "managed" {

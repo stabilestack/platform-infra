@@ -56,6 +56,12 @@ Off by default: the token is **project-wide**. It unlocks every protected
 deployment on the project, PR previews included — not just the autopush
 hostname. That is the only grain Vercel offers.
 
+A project connected to a repo is created with **GitHub deployments on**
+(`git_provider_options.create_deployments`). GitHub's `deployment_status` events come
+from them, and a workflow that waits for those events never runs without them. It is
+set at creation only, so an existing project keeps what it has. To turn it on there,
+use the project's Git settings in Vercel.
+
 ## Outputs
 
 `project_id`, `project_name`, `managed_domain`, `domains`, `autopush_domain`, and
